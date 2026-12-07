@@ -1,32 +1,26 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Список книг</title>
-</head>
-<body>
+<h1>Библиотека книг</h1>
 
-<h1>Список книг</h1>
+<a href="{% url 'book_create' %}">➕ Добавить книгу</a>
+
+<hr>
 
 {% for book in books %}
-    <div>
-        <h2>{{ book.title }}</h2>
+    <h2>{{ book.title }}</h2>
 
-        {% if book.image_1 %}
-            <img src="{{ book.image_1.url }}" width="200">
-        {% endif %}
+    {% if book.image_1 %}
+        <img src="{{ book.image_1.url }}" width="150">
+    {% endif %}
 
-        <p>Автор: {{ book.author }}</p>
-        <p>Дата публикации: {{ book.created_at }}</p>
+    <p>Автор: {{ book.author }}</p>
+    <p>Дата добавления: {{ book.created_at }}</p>
 
-        <a href="{% url 'book_detail' book.pk %}">
-            Подробнее
-        </a>
-    </div>
+    <a href="{% url 'book_detail' book.pk %}">Подробнее</a>
+
+    <a href="{% url 'book_update' book.pk %}">Редактировать</a>
+
+    <a href="{% url 'book_delete' book.pk %}">Удалить</a>
+
     <hr>
 {% empty %}
     <p>Книг пока нет.</p>
 {% endfor %}
-
-</body>
-</html>

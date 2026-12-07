@@ -1,0 +1,9 @@
+<h2>Добавить или редактировать книгу</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить</button>
+</form>
+
+<a href="/books/">Назад к книгам</a>

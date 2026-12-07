@@ -1,0 +1,10 @@
+<h2>Удаление книги</h2>
+
+<p>Вы действительно хотите удалить книгу "{{ book.title }}"?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Да, удалить</button>
+</form>
+
+<a href="/books/">Отмена</a>
